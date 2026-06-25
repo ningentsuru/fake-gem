@@ -1,0 +1,23 @@
+<%= form_with model: @post do |form| %>
+<% if @post.errors.any?%>
+    <div class="mb-4">
+    <h2 class="text-red-600 font-bold">Errors: </h2>
+    <ul class="list-disc list-inside">
+        <% @post.errors.full_messages.each do |message| %>
+        <li class="text-red-600"><%= message%></li>
+        <% end %>
+    </ul>
+    </div>
+<% end %>
+<div>
+    <%= form.label :title %><br/>
+    <%= form.text_field :title, class: "border" %>
+</div>
+<div>
+    <%= form.label :body %><br/>
+    <%= form.text_area :body, class: "border"%>
+</div>
+<div>
+    <%= form.submit class: "bg-blue-500 text-white px-4 py-2 rounded cursor-pointer"%>
+</div>
+<% end %>
